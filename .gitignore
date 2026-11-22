@@ -1,0 +1,25 @@
+# Segredos e Variáveis de Ambiente (CRÍTICO)
+.env
+.env.*
+
+# Ambientes Virtuais (MUITO PESADO)
+venv/
+.venv/
+env/
+
+# Arquivos Compilados e Cache do Python (LIXO AUTOMÁTICO)
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Bancos de Dados Locais
+*.sqlite3
+*.db
+
+# Configurações do VS Code e Sistema Operacional
+.vscode/
+.DS_Store
+
+# Logs
+*.log
