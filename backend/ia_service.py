@@ -11,18 +11,28 @@ client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
 def analisar_ocorrencia(imagem, bairro: str):
 
-    prompt = (
-        f"Você é um engenheiro fiscal de zeladoria urbana de João Pessoa. "
-        f"Analise esta foto tirada no bairro {bairro}. "
-        f"Preencha todos os campos do relatório de forma técnica e objetiva."
-    )
+    prompt = f"""
+Você faz a triagem de ocorrências urbanas para a prefeitura de João Pessoa.
+Analise esta foto tirada no bairro {bairro} e preencha o relatório.
+
+Regras de escrita:
+- Use linguagem clara, direta e acessível (sem jargões pesados de engenharia).
+- Seja conciso: máximo de 2 frases curtas para a descrição e para a ação recomendada.
+
+Critérios obrigatórios para a gravidade:
+- Baixa: problema estético ou leve, sem risco imediato.
+- Média: causa incômodo ou desgaste visível, mas permite tráfego/uso com cuidado.
+- Alta: risco real de acidente, dano a veículos/pedestres ou bloqueio parcial.
+- Crítica: risco iminente à vida, bloqueio total da via ou colapso estrutural.
+"""
 
     response = client.models.generate_content(
-        model="gemini-4-hydrogen",
+        model="gemini-3.1-flash-lite",
         contents=[imagem, prompt],
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
             response_schema=Ocorrencia,
+            temperature=0.1
         ),
     )
 
@@ -33,4 +43,4 @@ if __name__ == "__main__":
     imagem = Image.open("testes/buraco.jpg")
 
     resultado = analisar_ocorrencia(imagem, "Manaíra")
-    print(resultado)
+    print(resultado.model_dump_json(indent=2))
