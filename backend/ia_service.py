@@ -4,6 +4,11 @@ from google import genai
 from google.genai import types
 from schemas import Ocorrencia
 from PIL import Image
+from pathlib import Path
+
+# ETAPA 1: SCRIPT E GEMINI
+
+BASE_DIR = Path(__file__).parent
 
 def criar_cliente_gemini() -> genai.Client:
     load_dotenv(BASE_DIR / ".env")
