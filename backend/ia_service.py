@@ -5,11 +5,11 @@ from google.genai import types
 from schemas import Ocorrencia
 from PIL import Image
 
-load_dotenv()  # Carrega o .env para dentro do os.environ
+def criar_cliente_gemini() -> genai.Client:
+    load_dotenv(BASE_DIR / ".env")
+    return genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
-client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
-
-def analisar_ocorrencia(imagem, bairro: str):
+def analisar_ocorrencia(imagem: Image.Image, bairro: str, client: genai.Client) -> Ocorrencia:
 
     prompt = f"""
 Você faz a triagem de ocorrências urbanas para a prefeitura de João Pessoa.
@@ -40,7 +40,7 @@ Critérios obrigatórios para a gravidade:
 
 
 if __name__ == "__main__":
-    imagem = Image.open("testes/buraco.jpg")
-
-    resultado = analisar_ocorrencia(imagem, "Manaíra")
+    gemini_client = criar_cliente_gemini()
+    imagem = Image.open(BASE_DIR/ "testes" / "buraco.jpg")
+    resultado = analisar_ocorrencia(imagem, "Manaíra", gemini_client)
     print(resultado.model_dump_json(indent=2))
